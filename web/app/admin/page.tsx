@@ -1,7 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { GROUP_LABEL, type GuestGroup } from "@/lib/api";
-import { content } from "@/lib/content";
 
 interface Dash { invitations: number; openedInvitations: number; attending: number; maybe: number; declined: number; attendingHeadcount: number; wishesPending: number; wishesApproved: number }
 interface Inv { id: number; slug: string; guestName: string; salutation: string | null; guestGroup: GuestGroup; openedCount: number; rsvp: { attendance: string; guestCount: number; note: string | null } | null }
@@ -67,7 +66,7 @@ function Panel({ onLogout }: { onLogout: () => void }) {
       setMsg("Đã tạo link"); refresh();
     } catch { setMsg("Tạo link thất bại"); }
   }
-  const link = (slug: string) => `${content.siteUrl}/i/${slug}`;
+  const link = (slug: string) => `${window.location.origin}/i/${slug}`;
   async function moderate(id: number, body: object) { await call(`wishes/${id}`, { method: "PATCH", body: JSON.stringify(body) }); refresh(); }
   async function remove(id: number) { if (confirm("Xóa vĩnh viễn lời chúc này?")) { await call(`wishes/${id}`, { method: "DELETE" }); refresh(); } }
 

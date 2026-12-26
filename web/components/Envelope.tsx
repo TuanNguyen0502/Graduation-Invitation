@@ -42,7 +42,8 @@ export function Envelope({ line, onOpen }: { line: string; onOpen: () => void })
         <div className="absolute inset-0 rounded-xl border-2 border-ink bg-pop-blue shadow-[6px_6px_0_var(--ink)]" />
         <motion.div
           className="absolute inset-x-4 bottom-4 top-4 rounded-lg border-2 border-ink bg-white p-3 text-center"
-          animate={phase === "opening" ? { y: reduce ? 0 : -90, rotate: -3 } : { y: 0 }}
+          initial={{ opacity: 0, y: 0 }}
+          animate={phase === "opening" ? { opacity: 1, y: reduce ? 0 : -90, rotate: -3 } : { opacity: 0, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
         >
           <p className="font-display text-lg font-extrabold">Thiệp mời tốt nghiệp 🎓</p>
