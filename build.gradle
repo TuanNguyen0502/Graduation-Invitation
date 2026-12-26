@@ -34,3 +34,8 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
 }
+
+// Only build the runnable fat jar (the Dockerfile copies it by name).
+tasks.named('jar') {
+    enabled = false
+}
