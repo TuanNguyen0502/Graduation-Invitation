@@ -17,9 +17,9 @@ export const GROUP_LABEL: Record<GuestGroup, string> = {
 };
 
 /** Server-side base (Next server → Spring Boot). */
-const SERVER_BASE = process.env.API_URL ?? "http://localhost:8080";
+const SERVER_BASE = (process.env.API_URL ?? "http://localhost:8080").replace(/\/+$/, "");
 /** Browser-side base for public endpoints. */
-export const PUBLIC_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+export const PUBLIC_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080").replace(/\/+$/, "");
 
 export async function fetchInvitation(slug: string): Promise<Invitation | null> {
   try {

@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { COOKIE, isValidToken } from "@/lib/adminSession";
 
-const API = process.env.API_URL ?? "http://localhost:8080";
+const API = (process.env.API_URL ?? "http://localhost:8080").replace(/\/+$/, "");
 
 async function proxy(req: Request, ctx: { params: Promise<{ path: string[] }> }) {
   if (!isValidToken((await cookies()).get(COOKIE)?.value)) {
