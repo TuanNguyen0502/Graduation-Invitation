@@ -53,7 +53,7 @@ export function InvitationPage({ invitation }: { invitation: Invitation | null }
 
   return (
     <main className="overflow-x-hidden">
-      {!seen && <Envelope line={g?.line ?? "Thiệp mời tốt nghiệp"} onOpen={onOpen} />}
+      {!seen && <Envelope line={g?.heading ?? "Thiệp mời tốt nghiệp"} onOpen={onOpen} />}
 
       {/* Hero */}
       <section className="relative flex min-h-dvh flex-col items-center justify-center px-6 py-20 text-center">
@@ -92,10 +92,12 @@ export function InvitationPage({ invitation }: { invitation: Invitation | null }
         <Reveal className="card-pop relative bg-white px-6 py-10">
           <Float className="-left-6 -top-6" rotate={-15}><EmojiSticker emoji="💌" size={56} bg="var(--pink)" /></Float>
           <Float className="-bottom-5 -right-5" rotate={12} delay={1}><Sparkle size={48} color="var(--lime)" /></Float>
-          <p className="font-display text-3xl font-extrabold leading-snug sm:text-4xl">{g ? g.line : "Thân mời bạn"} 💙</p>
+          <p className="font-display text-3xl font-extrabold leading-snug sm:text-4xl">{g ? g.heading : "Thân mời bạn"} 💙</p>
           <p className="mt-5 leading-relaxed text-ink/80">
             {over
               ? "Cảm ơn bạn đã đến chung vui và gửi những lời chúc ấm áp trong ngày đặc biệt này."
+              : g?.custom
+              ? g.custom
               : "đến chung vui cùng mình trong ngày mình đóng lại một chương 📖 và mở ra chương mới 🚀. Bốn năm qua có bạn đồng hành là may mắn lắm 🍀, nên ngày này mình muốn có bạn ở đó! 🎓✨"}
           </p>
         </Reveal>

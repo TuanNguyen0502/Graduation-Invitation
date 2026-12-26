@@ -96,7 +96,7 @@ function Panel({ onLogout }: { onLogout: () => void }) {
             {(Object.keys(GROUP_LABEL) as GuestGroup[]).map((g) => <option key={g} value={g}>{GROUP_LABEL[g]}</option>)}
           </select>
           <button className="btn">Tạo</button>
-          <input className="field sm:col-span-4" placeholder="Lời chào riêng (không bắt buộc, ghi đè lời chào mặc định)" value={form.customGreeting} onChange={(e) => setForm({ ...form, customGreeting: e.target.value })} />
+          <input className="field sm:col-span-4" placeholder="Lời nhắn riêng cho khách (không bắt buộc, thay cho đoạn lời mời mặc định)" value={form.customGreeting} onChange={(e) => setForm({ ...form, customGreeting: e.target.value })} />
         </form>
         <ul className="mt-4 divide-y-2 divide-ink card-pop overflow-hidden">
           {invs.map((i) => (

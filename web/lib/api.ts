@@ -30,9 +30,10 @@ export async function fetchInvitation(slug: string): Promise<Invitation | null> 
   }
 }
 
-export function greeting(inv: Invitation | null): { line: string; name: string } | null {
+/** heading: short "Thân mời anh Khoa"; custom: the host's personal note for this guest (may be long). */
+export function greeting(inv: Invitation | null): { heading: string; name: string; custom: string | null } | null {
   if (!inv) return null;
   const name = [inv.salutation, inv.guestName].filter(Boolean).join(" ");
   const verb = inv.guestGroup === "MENTORS" ? "Trân trọng kính mời" : "Thân mời";
-  return { line: inv.customGreeting || `${verb} ${name}`, name };
+  return { heading: `${verb} ${name}`, name, custom: inv.customGreeting?.trim() || null };
 }

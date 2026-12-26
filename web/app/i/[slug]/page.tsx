@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const g = greeting(await fetchInvitation(slug));
   const title = g ? `Thiệp mời ${g.name} · Lễ tốt nghiệp ${content.shortName}` : `Thiệp mời tốt nghiệp · ${content.shortName}`;
-  const description = `${g?.line ?? "Thân mời bạn"} đến lễ tốt nghiệp của ${content.honoree} · 09/01/2027 · 11:00 · HCMUTE`;
+  const description = `${g?.heading ?? "Thân mời bạn"} đến lễ tốt nghiệp của ${content.honoree} · 09/01/2027 · 11:00 · HCMUTE`;
   return {
     title, description,
     robots: { index: false },
