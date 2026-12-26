@@ -96,7 +96,7 @@ export function InvitationPage({ invitation }: { invitation: Invitation | null }
           <p className="mt-5 leading-relaxed text-ink/80">
             {over
               ? "Cảm ơn bạn đã đến chung vui và gửi những lời chúc ấm áp trong ngày đặc biệt này."
-              : "đến chung vui cùng mình trong ngày tốt nghiệp. Sự hiện diện và lời chúc của bạn là món quà ý nghĩa nhất!"}
+              : "đến chung vui cùng mình trong ngày mình đóng lại một chương 📖 và mở ra chương mới 🚀. Bốn năm qua có bạn đồng hành là may mắn lắm 🍀, nên ngày này mình muốn có bạn ở đó! 🎓✨"}
           </p>
         </Reveal>
       </section>
