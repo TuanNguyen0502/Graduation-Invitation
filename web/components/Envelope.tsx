@@ -32,8 +32,8 @@ export function Envelope({ line, onOpen }: { line: string; onOpen: () => void })
       animate={phase === "opening" ? { opacity: 0 } : { opacity: 1 }}
       transition={{ duration: 0.45, delay: phase === "opening" && !reduce ? 1.05 : 0 }}
     >
-      <Float className="left-[8%] top-[12%]" rotate={-12}><EmojiSticker emoji="🎓" /></Float>
-      <Float className="right-[8%] top-[18%]" rotate={10} delay={1}><EmojiSticker emoji="🎉" bg="var(--lime)" /></Float>
+      <Float className="left-[6%] top-[3%] sm:left-[8%] sm:top-[12%]" rotate={-12}><EmojiSticker emoji="🎓" /></Float>
+      <Float className="right-[6%] top-[5%] sm:right-[8%] sm:top-[18%]" rotate={10} delay={1}><EmojiSticker emoji="🎉" bg="var(--lime)" /></Float>
       <Float className="bottom-[16%] left-[12%]" rotate={8} delay={2}><Sparkle size={48} color="var(--pink)" /></Float>
       <Float className="bottom-[14%] right-[10%]" rotate={-8} delay={1.5}><EmojiSticker emoji="✨" bg="var(--sky)" /></Float>
 

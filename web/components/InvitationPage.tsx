@@ -60,7 +60,7 @@ export function InvitationPage({ invitation }: { invitation: Invitation | null }
       <section className="relative flex min-h-dvh flex-col items-center justify-center px-6 py-20 text-center">
         <div className="absolute -left-24 top-24 h-64 w-64 rounded-full border-2 border-ink bg-pop-sky/70" />
         <div className="absolute -right-20 bottom-32 h-56 w-56 rounded-full border-2 border-ink bg-pop-pink/70" />
-        <Float className="left-[6%] top-[14%]" rotate={-12}><EmojiSticker emoji="🎓" size={72} bg="var(--lime)" /></Float>
+        <Float className="left-[6%] top-[14%] hidden sm:block" rotate={-12}><EmojiSticker emoji="🎓" size={72} bg="var(--lime)" /></Float>
         <Float className="right-[7%] top-[10%]" rotate={14} delay={1}><Sparkle size={56} color="var(--orange)" /></Float>
         <Float className="bottom-[20%] left-[8%] hidden sm:block" rotate={10} delay={2}><EmojiSticker emoji="🎉" size={60} bg="var(--pink)" /></Float>
         <Float className="bottom-[14%] right-[9%] hidden sm:block" rotate={-10} delay={1.5}><EmojiSticker emoji="📸" size={60} bg="var(--sky)" /></Float>
