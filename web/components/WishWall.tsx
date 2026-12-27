@@ -2,7 +2,8 @@
 import { motion } from "framer-motion";
 import { Pin } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { GROUP_LABEL, PUBLIC_BASE, type GuestGroup, type Wish, type WishPage } from "@/lib/api";
+import { fetchWishes } from "@/app/actions";
+import { GROUP_LABEL, type GuestGroup, type Wish } from "@/lib/model";
 
 const GROUP_STYLE: Record<GuestGroup, { bg: string; emoji: string }> = {
   FAMILY: { bg: "var(--pink)", emoji: "👨‍👩‍👧" },
@@ -24,11 +25,7 @@ export function WishWall() {
   const load = useCallback(async (g: GuestGroup | "ALL", p: number) => {
     setLoading(true); setFailed(false);
     try {
-      const q = new URLSearchParams({ page: String(p), size: "12" });
-      if (g !== "ALL") q.set("group", g);
-      const res = await fetch(`${PUBLIC_BASE}/api/v1/wishes?${q}`);
-      if (!res.ok) throw new Error();
-      const data = (await res.json()) as WishPage;
+      const data = await fetchWishes(g, p);
       setWishes((prev) => (p === 0 ? data.content : [...prev, ...data.content]));
       setLast(data.last); setPage(p);
     } catch { setFailed(true); } finally { setLoading(false); }

@@ -1,7 +1,8 @@
 "use client";
 import { PenLine } from "lucide-react";
 import { useState } from "react";
-import { GROUP_LABEL, PUBLIC_BASE, type GuestGroup } from "@/lib/api";
+import { sendWish } from "@/app/actions";
+import { GROUP_LABEL, type GuestGroup } from "@/lib/model";
 import { popConfetti } from "@/lib/confetti";
 
 export function WishForm({ slug, defaultName }: { slug?: string; defaultName?: string }) {
@@ -15,10 +16,7 @@ export function WishForm({ slug, defaultName }: { slug?: string; defaultName?: s
     e.preventDefault();
     setState("sending");
     try {
-      const res = await fetch(`${PUBLIC_BASE}/api/v1/wishes`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ authorName, relationshipLabel: relationshipLabel || null, guestGroup, message, invitationSlug: slug }),
-      });
+      const res = await sendWish({ authorName, relationshipLabel: relationshipLabel || null, guestGroup, message, invitationSlug: slug });
       if (res.ok) { setState("sent"); setMessage(""); popConfetti(true); } else setState("error");
     } catch { setState("error"); }
   }

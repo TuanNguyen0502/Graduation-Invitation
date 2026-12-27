@@ -9,7 +9,8 @@ import { EmojiSticker, Float, Burst, Marquee, Sparkle } from "./Stickers";
 import { RsvpForm } from "./RsvpForm";
 import { WishForm } from "./WishForm";
 import { WishWall } from "./WishWall";
-import { greeting, PUBLIC_BASE, type Invitation } from "@/lib/api";
+import { openInvitation } from "@/app/actions";
+import { greeting, type Invitation } from "@/lib/model";
 import { ceremonyMs, content } from "@/lib/content";
 
 const dateText = new Intl.DateTimeFormat("vi-VN", {
@@ -45,7 +46,7 @@ export function InvitationPage({ invitation }: { invitation: Invitation | null }
     sessionStorage.setItem(envelopeKey, "1");
     if (invitation && !sessionStorage.getItem(`counted:${invitation.slug}`)) {
       sessionStorage.setItem(`counted:${invitation.slug}`, "1");
-      fetch(`${PUBLIC_BASE}/api/v1/invitations/${encodeURIComponent(invitation.slug)}/open`, { method: "POST" }).catch(() => {});
+      openInvitation(invitation.slug).catch(() => {});
     }
   }
 

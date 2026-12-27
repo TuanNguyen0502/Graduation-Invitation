@@ -1,26 +1,50 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { COOKIE, isValidToken } from "@/lib/adminSession";
+import {
+  createInvitation, dashboard, deleteWish, listInvitations, listWishesByStatus, moderateWish,
+} from "@/lib/data";
+import { WISH_STATUSES, type WishStatus } from "@/lib/model";
+import { parseModeration, parseNewInvitation, ValidationError } from "@/lib/validate";
 
-const API = (process.env.API_URL ?? "http://localhost:8080").replace(/\/+$/, "");
+const json = (body: unknown, status = 200) => NextResponse.json(body, { status });
 
-async function proxy(req: Request, ctx: { params: Promise<{ path: string[] }> }) {
-  if (!isValidToken((await cookies()).get(COOKIE)?.value)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+async function handle(req: Request, ctx: { params: Promise<{ path: string[] }> }) {
+  if (!isValidToken((await cookies()).get(COOKIE)?.value)) return json({ error: "Unauthorized" }, 401);
+  const [a, b] = (await ctx.params).path;
+  const m = req.method;
+  try {
+    if (a === "dashboard" && !b && m === "GET") return json(await dashboard());
+
+    if (a === "invitations" && !b) {
+      if (m === "GET") return json(await listInvitations());
+      if (m === "POST") {
+        const created = await createInvitation(parseNewInvitation(await req.json().catch(() => ({}))));
+        return json(created, 201);
+      }
+    }
+
+    if (a === "wishes" && !b && m === "GET") {
+      const status = (new URL(req.url).searchParams.get("status") ?? "PENDING") as WishStatus;
+      if (!WISH_STATUSES.includes(status)) return json({ error: "Invalid status" }, 400);
+      return json({ content: await listWishesByStatus(status) });
+    }
+
+    if (a === "wishes" && b) {
+      const id = Number(b);
+      if (!Number.isInteger(id)) return json({ error: "Invalid id" }, 400);
+      if (m === "PATCH") {
+        const ok = await moderateWish(id, parseModeration(await req.json().catch(() => ({}))));
+        return ok ? json({ ok: true }) : json({ error: "Not found" }, 404);
+      }
+      if (m === "DELETE") return (await deleteWish(id)) ? json({ ok: true }) : json({ error: "Not found" }, 404);
+    }
+    return json({ error: "Not found" }, 404);
+  } catch (e) {
+    if (e instanceof ValidationError) return json({ error: e.message }, 400);
+    console.error(e);
+    return json({ error: "Server error" }, 500);
   }
-  const { path } = await ctx.params;
-  const url = new URL(req.url);
-  const hasBody = !["GET", "HEAD", "DELETE"].includes(req.method);
-  const upstream = await fetch(`${API}/api/v1/admin/${path.map(encodeURIComponent).join("/")}${url.search}`, {
-    method: req.method,
-    headers: { "X-Admin-Key": process.env.ADMIN_API_KEY ?? "", "Content-Type": "application/json" },
-    body: hasBody ? await req.text() : undefined,
-    cache: "no-store",
-  }).catch(() => null);
-  if (!upstream) return NextResponse.json({ error: "API unreachable" }, { status: 502 });
-  return new NextResponse(upstream.status === 204 ? null : await upstream.text(), {
-    status: upstream.status, headers: { "Content-Type": upstream.headers.get("Content-Type") ?? "application/json" },
-  });
 }
 
-export { proxy as GET, proxy as POST, proxy as PATCH, proxy as DELETE };
+export { handle as GET, handle as POST, handle as PATCH, handle as DELETE };

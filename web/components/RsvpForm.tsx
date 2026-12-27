@@ -1,7 +1,8 @@
 "use client";
 import { Send } from "lucide-react";
 import { useState } from "react";
-import { PUBLIC_BASE, type Attendance, type Rsvp } from "@/lib/api";
+import { saveRsvp } from "@/app/actions";
+import type { Attendance, Rsvp } from "@/lib/model";
 import { popConfetti } from "@/lib/confetti";
 
 const OPTIONS: { value: Attendance; label: string; emoji: string; bg: string }[] = [
@@ -21,10 +22,7 @@ export function RsvpForm({ slug, initial }: { slug: string; initial: Rsvp | null
     if (!attendance) return;
     setState("saving");
     try {
-      const res = await fetch(`${PUBLIC_BASE}/api/v1/invitations/${encodeURIComponent(slug)}/rsvp`, {
-        method: "PUT", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ attendance, guestCount, note: note || null }),
-      });
+      const res = await saveRsvp(slug, { attendance, guestCount, note: note || null });
       setState(res.ok ? "saved" : "error");
       if (res.ok && attendance === "ATTENDING") popConfetti();
     } catch { setState("error"); }

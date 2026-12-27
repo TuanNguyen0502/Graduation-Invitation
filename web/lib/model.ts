@@ -10,25 +10,16 @@ export interface Wish {
   id: number; authorName: string; relationshipLabel: string | null;
   guestGroup: GuestGroup; message: string; pinned: boolean; createdAt: string;
 }
-export interface WishPage { content: Wish[]; last: boolean; number: number }
+export interface WishPage { content: Wish[]; last: boolean }
+
+export const GUEST_GROUPS: GuestGroup[] = ["FAMILY", "FRIENDS", "COLLEAGUES", "MENTORS", "OTHER"];
+export const ATTENDANCES: Attendance[] = ["ATTENDING", "MAYBE", "DECLINED"];
+export type WishStatus = "PENDING" | "APPROVED" | "HIDDEN";
+export const WISH_STATUSES: WishStatus[] = ["PENDING", "APPROVED", "HIDDEN"];
 
 export const GROUP_LABEL: Record<GuestGroup, string> = {
   FAMILY: "Gia đình", FRIENDS: "Bạn bè", COLLEAGUES: "Đồng nghiệp", MENTORS: "Thầy cô", OTHER: "Khác",
 };
-
-/** Server-side base (Next server → Spring Boot). */
-const SERVER_BASE = (process.env.API_URL ?? "http://localhost:8080").replace(/\/+$/, "");
-/** Browser-side base for public endpoints. */
-export const PUBLIC_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080").replace(/\/+$/, "");
-
-export async function fetchInvitation(slug: string): Promise<Invitation | null> {
-  try {
-    const res = await fetch(`${SERVER_BASE}/api/v1/invitations/${encodeURIComponent(slug)}`, { cache: "no-store" });
-    return res.ok ? ((await res.json()) as Invitation) : null;
-  } catch {
-    return null;
-  }
-}
 
 /** heading: short "Thân mời anh Khoa"; custom: the host's personal note for this guest (may be long). */
 export function greeting(inv: Invitation | null): { heading: string; name: string; custom: string | null } | null {

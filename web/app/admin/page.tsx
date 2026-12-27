@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { GROUP_LABEL, type GuestGroup } from "@/lib/api";
+import { GROUP_LABEL, type GuestGroup } from "@/lib/model";
 
 interface Dash { invitations: number; openedInvitations: number; attending: number; maybe: number; declined: number; attendingHeadcount: number; wishesPending: number; wishesApproved: number }
 interface Inv { id: number; slug: string; guestName: string; salutation: string | null; guestGroup: GuestGroup; openedCount: number; rsvp: { attendance: string; guestCount: number; note: string | null } | null }
